@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Website Sakura</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom right, #ffe6f2, #ffcce0);
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    h1 {
+      color: #d63384;
+      font-size: 2em;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 2px white;
+    }
+
+    .button-container {
+      display: flex;
+      gap: 15px;
+    }
+
+    button {
+      background-color: #ff99c8;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      font-size: 1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #ff66a3;
+    }
+
+    #message {
+      margin-top: 25px;
+      font-size: 1.2em;
+      color: #d63384;
+    }
+
+    /* Sakura effect */
+    .sakura {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: pink;
+      border-radius: 50%;
+      opacity: 0.7;
+      animation: fall 10s linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Apa kabarmu hari ini?</h1>
+  <div class="button-container">
+    <button onclick="showMessage('Senang dengarnya! Tetap semangat ya, jangan sampai hari ini lewat tanpa senyum~')">Iyaa</button>
+    <button onclick="showMessage('Hei, gak apa-apa kok kalau lagi sedih... semua akan baik-baik aja, aku di sini, hmph!')">Ngak</button>
+  </div>
+  <div id="message"></div>
+
+  <script>
+    function showMessage(text) {
+      document.getElementById("message").textContent = text;
+    }
+
+    // Sakura effect
+    function createSakura() {
+      const sakura = document.createElement("div");
+      sakura.classList.add("sakura");
+      sakura.style.left = Math.random() * 100 + "vw";
+      sakura.style.animationDuration = Math.random() * 5 + 5 + "s";
+      sakura.style.opacity = Math.random();
+      sakura.style.width = sakura.style.height = Math.random() * 10 + 10 + "px";
+      document.body.appendChild(sakura);
+
+      setTimeout(() => {
+        sakura.remove();
+      }, 10000);
+    }
+
+    setInterval(createSakura, 300);
+  </script>
+</body>
+</html>
